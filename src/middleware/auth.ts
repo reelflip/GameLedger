@@ -1,9 +1,9 @@
 import crypto from 'crypto';
 import type { NextFunction, Request, Response } from 'express';
 import { eq } from 'drizzle-orm';
-import { adminAuth } from '../lib/firebase-admin.ts';
-import { db } from '../db/index.ts';
-import { users } from '../db/schema.ts';
+import { adminAuth } from '../lib/firebase-admin.js';
+import { db } from '../db/index.js';
+import { users } from '../db/schema.js';
 
 const GUEST_SECRET =
   process.env['GUEST_SIGNING_SECRET'] || crypto.randomBytes(32).toString('hex');

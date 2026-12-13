@@ -3,7 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import * as dotenv from 'dotenv';
 import { and, count, desc, asc, eq, gte, ilike, inArray, or, sql } from 'drizzle-orm';
-import { db } from './src/db/index.ts';
+import { db } from './src/db/index.js';
 import {
   adminAuditLogs,
   affiliateLinks,
@@ -29,8 +29,8 @@ import {
   userBadges,
   userFollows,
   users,
-} from './src/db/schema.ts';
-import { ensureSeeded } from './src/db/seed.ts';
+} from './src/db/schema.js';
+import { ensureSeeded } from './src/db/seed.js';
 import {
   checkRateLimit,
   createMathChallenge,
@@ -44,13 +44,13 @@ import {
   verifyMathChallenge,
   verifyOriginOrCustomHeader,
   type AuthRequest,
-} from './src/middleware/auth.ts';
-import { awardBadgesForUser, recalculateGameMetrics } from './src/services/gameAggregation.ts';
+} from './src/middleware/auth.js';
+import { awardBadgesForUser, recalculateGameMetrics } from './src/services/gameAggregation.js';
 import {
   cacheExternalGameInDb,
   getExternalApiStatus,
   searchExternalCatalogue,
-} from './src/services/externalGames.ts';
+} from './src/services/externalGames.js';
 
 dotenv.config();
 
@@ -2801,7 +2801,8 @@ app.get('/sitemap.xml', async (req, res) => {
 
 async function startServer() {
   if (process.env['NODE_ENV'] !== 'production') {
-    const { createServer: createViteServer } = await import('vite');
+    const vitePkg = 'vite';
+    const { createServer: createViteServer } = await import(vitePkg);
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

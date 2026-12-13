@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
-import { db } from '../db/index.ts';
-import { gameGenres, gamePlatforms, games, genres, platforms } from '../db/schema.ts';
+import { db } from '../db/index.js';
+import { gameGenres, gamePlatforms, games, genres, platforms } from '../db/schema.js';
 
 export interface ExternalGameCandidate {
   externalId: string;

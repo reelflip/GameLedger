@@ -1,6 +1,6 @@
 import { and, count, eq, sql } from 'drizzle-orm';
-import { db } from '../db/index.ts';
-import { games, ratings, reviews, userBadges } from '../db/schema.ts';
+import { db } from '../db/index.js';
+import { games, ratings, reviews, userBadges } from '../db/schema.js';
 
 function roundScore(val: number | null | undefined): number {
   if (!val || Number.isNaN(val)) return 0;

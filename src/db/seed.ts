@@ -1,5 +1,5 @@
 import { count } from 'drizzle-orm';
-import { db } from './index.ts';
+import { db } from './index.js';
 import {
   affiliateLinks,
   gameGenres,
@@ -10,7 +10,7 @@ import {
   platformSettings,
   sponsoredListings,
   type StoreLink,
-} from './schema.ts';
+} from './schema.js';
 
 let seedPromise: Promise<void> | null = null;
 

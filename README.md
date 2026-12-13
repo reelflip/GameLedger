@@ -13,12 +13,7 @@ A community-driven video game discovery, rating, and review platform built with 
 
 1. **Provision a Free PostgreSQL Database** (e.g., **Neon** or **Supabase** free tier).
 2. **Add Environment Variables in Vercel Project Settings**:
-   - `SQL_HOST` — your PostgreSQL host (e.g. `ep-xxx.aws.neon.tech` or `db.xxx.supabase.co`)
-   - `SQL_PORT` — `5432` (or your pooler port)
-   - `SQL_USER` — database username
-   - `SQL_PASSWORD` — database password
-   - `SQL_DB_NAME` — database name (e.g. `neondb` or `postgres`)
-   - `SQL_SSL` — `true`
+   - Either set `DATABASE_URL` (standard Neon / Supabase connection string), **or** set discrete `SQL_HOST`, `SQL_PORT`, `SQL_USER`, `SQL_PASSWORD`, `SQL_DB_NAME`, and `SQL_SSL=true`.
    - `GUEST_SIGNING_SECRET` — a long random string (32+ chars) for signing/hashing guest sessions
    - `INITIAL_ADMIN_EMAIL` — your email address for initial Admin Console access
    - `BRAND_NAME` & `VITE_BRAND_NAME` — platform brand name (defaults to `GameLedger`)

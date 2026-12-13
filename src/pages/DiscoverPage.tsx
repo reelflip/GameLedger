@@ -74,6 +74,8 @@ export function DiscoverPage({
   const [games, setGames] = useState<GameItem[]>([]);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [apiError, setApiError] = useState('');
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     if (preset) {
@@ -95,6 +97,7 @@ export function DiscoverPage({
     let active = true;
     const load = async () => {
       setLoading(true);
+      setApiError('');
       const params = new URLSearchParams();
       if (query.trim()) params.set('q', query.trim());
       if (platform) params.set('platform', platform);
@@ -106,12 +109,20 @@ export function DiscoverPage({
       params.set('page', String(page));
       params.set('limit', '12');
 
-      const res = await apiFetch<{ games: GameItem[]; total: number }>(
-        `/api/games?${params.toString()}`,
-      );
-      if (active && res.ok) {
-        setGames(res.data.games || []);
-        setTotal(res.data.total || 0);
+      try {
+        const res = await apiFetch<{ games: GameItem[]; total: number; error?: string }>(
+          `/api/games?${params.toString()}`,
+        );
+        if (active && res.ok) {
+          setGames(res.data.games || []);
+          setTotal(res.data.total || 0);
+        } else if (active) {
+          setApiError(res.data?.error || 'Could not reach the game catalogue API.');
+        }
+      } catch {
+        if (active) {
+          setApiError('Unable to connect to the server to load the game catalogue.');
+        }
       }
       if (active) setLoading(false);
     };
@@ -121,7 +132,7 @@ export function DiscoverPage({
       active = false;
       clearTimeout(timer);
     };
-  }, [query, platform, genre, year, minRating, pricing, sort, page]);
+  }, [query, platform, genre, year, minRating, pricing, sort, page, reloadKey]);
 
   const totalPages = Math.max(1, Math.ceil(total / 12));
 
@@ -289,6 +300,20 @@ export function DiscoverPage({
               className="aspect-[3/4] rounded-xl bg-[#111218] border border-white/[0.06]"
             />
           ))}
+        </div>
+      ) : apiError ? (
+        <div className="bg-[#111218] border border-rose-500/30 rounded-xl p-10 text-center space-y-3">
+          <p className="font-display text-lg font-semibold text-white">
+            Unable to Load Game Catalogue
+          </p>
+          <p className="text-sm text-slate-400 max-w-lg mx-auto">{apiError}</p>
+          <button
+            type="button"
+            onClick={() => setReloadKey((k) => k + 1)}
+            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium rounded-lg cursor-pointer"
+          >
+            Retry
+          </button>
         </div>
       ) : games.length === 0 ? (
         <div className="bg-[#111218] border border-white/[0.08] rounded-xl p-10 text-center space-y-3">
