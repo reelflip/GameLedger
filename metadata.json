@@ -1,0 +1,6 @@
+{
+  "name": "GameLedger",
+  "description": "Community-driven video game review, rating, and discovery platform across PC, console, mobile, and browser games.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
